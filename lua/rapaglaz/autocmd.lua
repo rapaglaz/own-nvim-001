@@ -8,15 +8,14 @@ local rapaglaz_group = augroup("rapaglaz-group", { clear = true })
 local lsp_keymaps = require("rapaglaz.lsp.keymaps")
 lsp_keymaps.setup_global_keymaps()
 
--- Highlight yanked text on e.g. yy,yap etc.
-autocmd("TextYankPost", {
-  desc = "Highlight when yanking (copying) text",
+-- Highlight yanked and put text (e.g. yy, yap, p).
+-- hl_op replaces vim.highlight.on_yank (deprecated in 0.13); defaults are
+-- IncSearch and 150 ms.
+autocmd({ "TextYankPost", "TextPutPost" }, {
+  desc = "Highlight when yanking (copying) or putting text",
   group = rapaglaz_group,
   callback = function()
-    vim.highlight.on_yank({
-      higroup = "IncSearch",
-      timeout = 150,
-    })
+    vim.hl.hl_op()
   end,
 })
 

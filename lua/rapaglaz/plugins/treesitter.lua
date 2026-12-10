@@ -18,7 +18,6 @@ return {
           "bash",
           "comment",
           "css",
-          "diff",
           "dockerfile",
           "fish",
           "git_rebase",
