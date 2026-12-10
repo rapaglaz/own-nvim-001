@@ -119,8 +119,9 @@ autocmd("BufWritePre", {
   end,
 })
 
--- Check if file changed outside of Neovim
-autocmd({ "FocusGained", "TermClose", "TermLeave" }, {
+-- 'autoread' watches files since nvim 0.13, so FocusGained is not needed.
+-- Terminal jobs (e.g. git, formatters) can finish between watcher events.
+autocmd({ "TermClose", "TermLeave" }, {
   desc = "Check if file changed outside of Neovim",
   group = rapaglaz_group,
   command = "checktime",
