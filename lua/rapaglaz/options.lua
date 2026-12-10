@@ -27,8 +27,9 @@ vim.opt.smartcase = true -- case-sensitive if uppercase is used
 
 vim.opt.termguicolors = true
 
--- Fast updates for better experience
-vim.opt.updatetime = 300
+-- Since nvim 0.13 virtual_lines.current_line is applied on CursorHold, so
+-- 'updatetime' is the delay before the diagnostic of the current line appears.
+vim.opt.updatetime = 200
 vim.opt.timeoutlen = 300 -- for which-key
 
 vim.opt.swapfile = false
